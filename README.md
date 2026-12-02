@@ -94,3 +94,21 @@ python3 tests/test_end_to_end.py
 
 所有数值经 `tests/test_lp_core.py` 的 2000 个随机可行 LP（可行性、目标值与解严格
 一致、随机可行点最优性）与顶点/范围交叉一致性校验。
+
+## 七、新增：博物馆珍品借出值班中断教具
+
+同一套分片重组与 SHA256 核对已扩展到虚构藏品情况单、原签发人签署、副页字段授权、
+同一原件来源去重、共用钥匙组单组中断覆盖、预编副页/实时核件席两条路线、断线旧单复查、
+政策版本不回溯和双方实际移交。
+
+详细映射与结论见 [`MUSEUM_CUSTODY.md`](./MUSEUM_CUSTODY.md)。单独运行：
+
+```bash
+python3 tests/test_museum_custody.py
+python3 src/museum_demo.py
+```
+
+`./run_all.sh` 已包含该教具；报告在 `outputs/museum/museum_custody_report.json`。
+代表性结论：三张到件回执不能证明三个独立可用来源；东西馆分立且各有自身原本时可办；
+缺西馆乙原凭证而只剩东馆依据副页、或四张独立件被同一人/同一钥匙组集中时必须暂停；
+三值班组失去一组后只剩低权限凭件也不得签发珍品交接单。

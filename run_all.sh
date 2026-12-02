@@ -8,6 +8,11 @@ python3 tests/test_lp_core.py
 python3 tests/test_framing.py
 
 echo
+echo "== 0b/4 博物馆珍品借出：分片传单、来源去重、钥匙组中断与两路核证 =="
+python3 tests/test_museum_custody.py
+python3 src/museum_demo.py
+
+echo
 echo "== 1/4 由虚构真值生成区间观测（仅生成器与最终核验可读真值） =="
 python3 tools/make_observations.py
 
@@ -30,3 +35,5 @@ python3 tests/test_end_to_end.py
 echo
 echo "全部完成。产物见 outputs/ ："
 ls -1 outputs/
+echo "博物馆核验产物："
+ls -1 outputs/museum/
